@@ -35,15 +35,12 @@ async function glados(env) {
 
       // 拼接签到成功通知
       notice.push(
-        'Checkin 成功',
-        `${checkinData?.message}`,
-        `剩余天数 ${Number(statusData?.data?.leftDays)}`
+        `✅ 账号签到成功`,
+        `📢 ${checkinData.message}`,
+        `⏳ 剩余天数：${Number(statusData.data.leftDays).toFixed(0)} 天`
       );
     } catch (error) {
-      notice.push(
-        'Checkin 失败',
-        `${error.message || error}`
-      );
+      notice.push(`❌ 签到失败`, `原因：${error.message}`);
     }
   }
   return notice;
@@ -58,7 +55,7 @@ async function notify(notice, env) {
     try {
       if (option.startsWith('console:')) {
         // 日志输出到 Cloudflare Workers 控制台
-        console.log('通知内容：', notice.join('\n'));
+        console.log('📩 签到结果：\n' + notice.join('\n'));
       } else if (option.startsWith('wxpusher:')) {
         // 微信推送 WxPusher
         const [, appToken, ...uids] = option.split(':');

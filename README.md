@@ -1,7 +1,10 @@
 基于 Cloudflare Workers Cron 实现的 GLaDOS 自动签到
 
-示例代码参考：https://github.com/integration-intelligent/checkin
+代码参考：https://github.com/integration-intelligent/checkin
 
+### 文档说明
+
+具体请参考[使用指南（超详细）](https://blog.caihongtu.top/post/2026/glados-checkin/)
 
 ### 部署步骤
 #### 步骤 1：创建 Workers 服务
